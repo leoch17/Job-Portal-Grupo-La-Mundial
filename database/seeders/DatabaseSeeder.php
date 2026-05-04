@@ -12,7 +12,18 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        \App\Models\User::factory(10)->create();
+        // 1. Crear un usuario Administrador específico
+        \App\Models\User::factory()->create([
+            'name' => 'Administrador',
+            'email' => 'admin@example.com',
+            'password' => bcrypt('admin123'), // O Hash::make('admin123')
+            'role' => 'admin',
+        ]);
+
+        // 2. Crear usuarios estándar de prueba (opcional)
+        \App\Models\User::factory(5)->create([
+            'role' => 'user'
+        ]);
 
         // \App\Models\User::factory()->create([
         //     'name' => 'Test User',
